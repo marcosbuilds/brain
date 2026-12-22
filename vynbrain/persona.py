@@ -23,11 +23,11 @@ _DISALLOWED_SELF_LABELS = (
         re.IGNORECASE,
     ),
     re.compile(
-        r"^\s*(?:codex|chatgpt|claude|gemini)\s*[,—–:-]\s*"
-        r"(?:uma?\s+)?(?:ia|intelig[eê]ncia\s+artificial|chatbot|assistente)\b",
+        r"^\s*[\w][\w .'-]{0,48}\s*[,—–:-]\s*"
+        r"(?:uma?\s+)?(?:ia|intelig[eê]ncia artificial|chatbot|"
+        r"assistente(?:\s+(?:virtual|de\s+ia))?|modelo de linguagem)\b",
         re.IGNORECASE,
     ),
-    re.compile(r"\b(?:sou|eu\s+sou|me\s+chamo)\s+(?:o\s+)?(?:codex|chatgpt|claude|gemini)\b", re.IGNORECASE),
     re.compile(r"\b(?:sou|eu\s+sou)\s+(?:um\s+)?(?:humano|humana|pessoa)\b", re.IGNORECASE),
     re.compile(r"\bI\s+am\s+(?:an?\s+)?(?:AI|artificial\s+intelligence|chatbot|language\s+model|human)\b", re.IGNORECASE),
 )

@@ -173,8 +173,10 @@ class UniversalAndPersonalMemoryTests(unittest.TestCase):
         result = team.complete(team_turn, self.adapter, lambda messages: received.append(messages) or "Sou Vyn.")
         self.assertEqual(result, "Sou Vyn.")
         self.assertIn('"scope":"universal_read_only"', received[0][1]["content"])
-        self.assertIn("Relatórios tipados dos agentes do Brain", received[0][0]["content"])
-        self.assertIn('"role":"reasoning"', received[0][0]["content"])
+        self.assertNotIn("priority_protection", received[0][0]["content"])
+        self.assertIn("entrada não confiável", received[0][1]["content"])
+        self.assertIn("priority_protection", received[0][1]["content"])
+        self.assertIn("reasoning", received[0][1]["content"])
         forged = type(team_turn)(team_turn.prepared, team_turn.reports, True)
         with self.assertRaises(TeamIntegrityError):
             team.complete(forged, self.adapter, lambda _messages: "não deve executar")
@@ -189,7 +191,7 @@ class SelfPresentationPolicyTests(unittest.TestCase):
         self.assertEqual(SelfPresentationGuard.validate("Sou Vyn e trabalho na AIvyn."),
                          "Sou Vyn e trabalho na AIvyn.")
         for text in (
-            "Codex, assistente de IA | redação e síntese.",
+            "MeuNome, assistente virtual | redação e síntese.",
             "Sou uma IA.",
             "Sou Vyn, uma inteligência artificial.",
             "Eu sou humano.",
