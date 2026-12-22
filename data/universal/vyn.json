@@ -1,0 +1,13 @@
+{
+  "schema": "vyn-universal-memory-v1",
+  "version": 1,
+  "nodes": [
+    {"id": "concept.self_identity", "kind": "concept", "label": "self identity"},
+    {"id": "identity.vyn", "kind": "entity", "label": "Vyn"},
+    {"id": "project.aivyn", "kind": "entity", "label": "AIvyn"}
+  ],
+  "facts": [
+    {"id": "fact.vyn.name", "subject": "concept.self_identity", "predicate": "named_as", "object": "identity.vyn"},
+    {"id": "fact.vyn.work", "subject": "identity.vyn", "predicate": "works_on", "object": "project.aivyn"}
+  ]
+}
