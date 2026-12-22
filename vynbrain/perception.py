@@ -294,7 +294,7 @@ class RuleCueExtractor:
 
         # Narrow interaction corrections are useful evidence about answer style.
         # They affect this turn immediately; persistence requires repeated,
-        # distinct conversations in StyleMemory, never a single correction.
+        # distinct feedback turns in StyleMemory, never a single correction.
         feedback_patterns = (
             ("style", "concept.response_style", "value.concise", (
                 r"\b(?:a|sua)\s+(?:ultima\s+)?(?:resposta|explicacao|mensagem|texto)\b.{0,56}\b(?:ficou|esta|ta|veio)\b.{0,36}\b(?:long[oa] demais|muito long[oa]|extens[oa] demais)\b",

@@ -26,14 +26,15 @@ class BehaviorAndStyleTests(unittest.TestCase):
             result = extractor.perceive(text)
             accepted = memory.observe(owner="user.one", conversation_id=f"conv.{i}",
                                       signals=result.profile_signals,
-                                      content_hash=(str(i) * 64),
+                                      interaction_id=f"turn.{i}", content_hash=(str(i) * 64),
                                       observed_at=f"2026-12-{15+i:02d}T12:00:00Z")
             self.assertEqual(accepted, 1)
             self.assertEqual(memory.recall("user.one", "2026-12-16T12:00:00Z"), ())
         third_text = "A resposta ficou longa demais; resuma 2"
         third = extractor.perceive(third_text)
         memory.observe(owner="user.one", conversation_id="conv.2", signals=third.profile_signals,
-                       content_hash="a" * 64, observed_at="2026-12-17T12:00:00Z")
+                       interaction_id="turn.2", content_hash="a" * 64,
+                       observed_at="2026-12-17T12:00:00Z")
         learned = memory.recall("user.one", "2026-12-17T12:00:00Z")
         self.assertEqual([(x.dimension, x.value, x.repeated_interactions) for x in learned],
                          [("concept.response_style", "value.concise", 3)])
@@ -45,7 +46,8 @@ class BehaviorAndStyleTests(unittest.TestCase):
         memory = StyleMemory(db)
         signal = RuleCueExtractor().perceive("A resposta ficou longa demais; resuma").profile_signals
         self.assertEqual(memory.observe(owner="user.one", conversation_id=None, signals=signal,
-                                        content_hash="b" * 64, observed_at="2026-12-16T12:00:00Z"), 1)
+                                        interaction_id="turn.only", content_hash="b" * 64,
+                                        observed_at="2026-12-16T12:00:00Z"), 1)
         self.assertEqual(db.execute("SELECT count(*) FROM style_observations").fetchone()[0], 1)
         self.assertEqual(memory.recall("user.one", "2026-12-16T12:00:00Z"), ())
         db.close()
@@ -107,7 +109,8 @@ class BehaviorAndStyleTests(unittest.TestCase):
                 signals = extractor.perceive(text).profile_signals
                 accepted = memory.observe(
                     owner=owner, conversation_id=f"{owner}.session.{index}",
-                    signals=signals, content_hash=f"{index + 1:x}" * 64,
+                    signals=signals, interaction_id=f"turn.{owner}.{index}",
+                    content_hash=f"{index + 1:x}" * 64,
                     observed_at=f"2026-12-16T13:0{index}:00Z",
                 )
                 self.assertEqual(accepted, 1)

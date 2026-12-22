@@ -51,9 +51,11 @@ class StyleMemory:
         """)
 
     def observe(self, *, owner: str, conversation_id: str | None, signals,
-                content_hash: str, observed_at: str) -> int:
+                interaction_id: str, content_hash: str, observed_at: str) -> int:
         if not owner or (conversation_id is not None and (not conversation_id or len(conversation_id) > 128)):
             raise ValueError("owner and a bounded optional conversation ID are required")
+        if not isinstance(interaction_id, str) or not interaction_id or len(interaction_id) > 128:
+            raise ValueError("interaction_id must be a bounded turn identifier")
         if len(content_hash) != 64 or any(char not in "0123456789abcdef" for char in content_hash.lower()):
             raise ValueError("content_hash must be SHA-256 hex")
         timestamp = instant(observed_at)
@@ -66,32 +68,30 @@ class StyleMemory:
             with self.db:
                 row = self.db.execute(
                     "SELECT value,evidence_hash FROM style_observations WHERE owner=? AND interaction_id=? AND dimension=?",
-                    (owner, content_hash, signal.concept_id),
+                    (owner, interaction_id, signal.concept_id),
                 ).fetchone()
                 if row is None:
                     self.db.execute("INSERT INTO style_observations VALUES(?,?,?,?,?,?,?,'active')",
-                                    (owner, content_hash, conversation_id or "", signal.concept_id,
+                                    (owner, interaction_id, conversation_id or "", signal.concept_id,
                                      signal.value_id, content_hash, timestamp))
                     accepted += 1
                 elif row[0] != signal.value_id:
                     self.db.execute("UPDATE style_observations SET state='conflict' WHERE owner=? AND interaction_id=? AND dimension=?",
-                                    (owner, content_hash, signal.concept_id))
+                                    (owner, interaction_id, signal.concept_id))
         return accepted
 
     def recall(self, owner: str, at: str) -> tuple[StylePreference, ...]:
         now = datetime.fromisoformat(instant(at))
         since = instant((now - timedelta(days=self.window_days)).isoformat())
         rows = self.db.execute(
-            """SELECT dimension,value,count(DISTINCT interaction_id) AS n,
-                      count(DISTINCT evidence_hash) AS fingerprints FROM style_observations
+            """SELECT dimension,value,count(DISTINCT interaction_id) AS n
+               FROM style_observations
                WHERE owner=? AND state='active' AND observed_at>=? AND observed_at<=?
                GROUP BY dimension,value ORDER BY dimension,value""",
             (owner, since, instant(at)),
         )
         counts: dict[str, dict[str, int]] = {}
         for row in rows:
-            if int(row["fingerprints"]) < self.minimum_interactions:
-                continue
             counts.setdefault(row["dimension"], {})[row["value"]] = int(row["n"])
         result = []
         for dimension, values in sorted(counts.items()):
