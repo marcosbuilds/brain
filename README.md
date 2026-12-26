@@ -4,7 +4,9 @@ Brain is an experimental Python research package maintained separately from AIvy
 
 ## Scope
 
-The initial runtime work is organized around typed memory, local perception, planning, and a policy-checked handoff to a host model. The repository contains source and tests only. It does not include model weights, datasets, user records, service credentials, or a production deployment.
+The Python runtime is organized around typed memory, local perception, planning, and a policy-checked handoff to a host model. The repository contains runtime code, small universal manifests, and tests. It does not include model weights, datasets, user records, service credentials, or a production deployment.
+
+The behavior manifest contains local source identifiers. They do not, by themselves, establish independent validation of each rule.
 
 Provider adapters, model experiments, browser laboratory code, and the inactive Rust prototype are not part of this release.
 
