@@ -196,7 +196,6 @@ class BrainTeam:
     def complete(
         self, turn: TeamTurn, adapter: BrainModelAdapter,
         transport: Callable[[list[dict[str, str]]], T],
-        conversation_history: tuple[dict[str, str], ...] | list[dict[str, str]] | None = None,
     ) -> T:
         if (not isinstance(turn, TeamTurn) or self._issued_turns.get(id(turn)) is not turn
                 or not turn.verified):
@@ -213,7 +212,4 @@ class BrainTeam:
             {"role": report.role, "signals": [[key, list(values)] for key, values in report.signals]}
             for report in turn.reports
         ], ensure_ascii=True, separators=(",", ":"))
-        return adapter.complete(
-            turn.prepared, transport, agent_context=context,
-            conversation_history=conversation_history,
-        )
+        return adapter.complete(turn.prepared, transport, agent_context=context)
