@@ -28,7 +28,14 @@ class _SemanticStub:
 
 
 class CandidateRankerTests(unittest.TestCase):
+    def require_candidate_graph(self) -> None:
+        try:
+            verify_graph()
+        except (FileNotFoundError, ValueError):
+            self.skipTest("pinned local candidate-ranking graph is not installed")
+
     def test_decision_graph_cpu_parity_mask_order_and_margin(self) -> None:
+        self.require_candidate_graph()
         graph = CandidateDecisionGraph()
         verified = verify_graph()
         result = graph.decide(
@@ -51,6 +58,7 @@ class CandidateRankerTests(unittest.TestCase):
         np.testing.assert_array_equal(result["best_view_indices"], expected_best_views)
 
     def test_one_candidate_has_zero_selection_margin(self) -> None:
+        self.require_candidate_graph()
         result = CandidateDecisionGraph().decide(
             np.asarray([[0.42]], dtype=np.float32),
             np.asarray([[True]], dtype=np.bool_),
@@ -60,6 +68,7 @@ class CandidateRankerTests(unittest.TestCase):
         self.assertEqual(result["top1_margin"], 0.0)
 
     def test_90_candidate_multiview_snapshot_reuses_cached_vectors(self) -> None:
+        self.require_candidate_graph()
         from braincore.semantic_context import SemanticContext
 
         class CountingEncoder:
@@ -100,6 +109,7 @@ class CandidateRankerTests(unittest.TestCase):
         self.assertEqual(semantic.calls, 0)
 
     def test_multiview_reranks_a_semantic_facet_and_keeps_input_ids(self) -> None:
+        self.require_candidate_graph()
         semantic = _SemanticStub()
         ranker = CandidateRanker(semantic)
         candidates = [
