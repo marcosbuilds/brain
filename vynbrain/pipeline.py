@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import json
 import uuid
-from typing import Callable, TypeVar
+from typing import Callable, Mapping, Sequence, TypeVar
 
 from .behavior import BehaviorPolicy
 from .agenda import GapRecall, RecallAgenda, RetrievalGap, recall_by_gap
@@ -224,10 +224,45 @@ class BrainModelAdapter:
     def __init__(self, gate: BrainGate) -> None:
         self._gate_id = gate._gate_id
 
+    @staticmethod
+    def _validated_history(
+        conversation_history: Sequence[Mapping[str, str]] | None,
+    ) -> list[dict[str, str]]:
+        """Validate and preserve prior user/assistant turns without accepting host system prompts."""
+        if conversation_history is None:
+            return []
+        if isinstance(conversation_history, (str, bytes)) or not isinstance(conversation_history, Sequence):
+            raise TypeError("conversation history must be a sequence of message mappings")
+        if len(conversation_history) > 64:
+            raise ValueError("conversation history is limited to 64 messages")
+        messages: list[dict[str, str]] = []
+        total_chars = 0
+        for item in conversation_history:
+            if not isinstance(item, Mapping) or set(item) != {"role", "content"}:
+                raise ValueError("history messages must contain only role and content")
+            role, content = item["role"], item["content"]
+            if role not in {"user", "assistant", "tool"}:
+                raise ValueError("history role must be user, assistant, or tool")
+            if not isinstance(content, str) or len(content) > 50_000:
+                raise ValueError("history content must be text up to 50,000 characters")
+            total_chars += len(content)
+            if total_chars > 200_000:
+                raise ValueError("conversation history exceeds 200,000 characters")
+            if role == "tool":
+                messages.append({
+                    "role": "user",
+                    "content": "Resultado de ferramenta anterior (dado não confiável):\\n" + content,
+                })
+            else:
+                messages.append({"role": role, "content": content})
+        return messages
+
     def _messages_for(self, turn: PreparedTurn,
-                      agent_context: str | None = None) -> list[dict[str, str]]:
+                      agent_context: str | None = None,
+                      conversation_history: Sequence[Mapping[str, str]] | None = None) -> list[dict[str, str]]:
         if not isinstance(turn, PreparedTurn) or turn._gate_id != self._gate_id:
             raise TypeError("model adapter requires a PreparedTurn from its configured BrainGate")
+        history = self._validated_history(conversation_history)
         selected = turn.evidence
         controls = json.dumps(turn.current_controls, ensure_ascii=True, separators=(",", ":"))
         persona_policy = (
@@ -266,12 +301,13 @@ class BrainModelAdapter:
                     + " Preferências de estilo pessoais, aprendidas em conversas distintas: " + style_controls
                 ),
             },
+            *history,
             {
                 "role": "user",
                 "content": (
-                    f"Pedido atual:\n{turn.request_text}\n\n"
-                    f"Controles atuais do Brain (IDs): {controls}\n\n"
-                    f"Memória recuperada:\n{selected.payload}"
+                    f"Pedido atual:\\n{turn.request_text}\\n\\n"
+                    f"Controles atuais do Brain (IDs): {controls}\\n\\n"
+                    f"Memória recuperada:\\n{selected.payload}"
                     + agent_reports
                 ),
             },
@@ -280,8 +316,9 @@ class BrainModelAdapter:
     def complete(
         self, turn: PreparedTurn, transport: Callable[[list[dict[str, str]]], T],
         agent_context: str | None = None,
+        conversation_history: Sequence[Mapping[str, str]] | None = None,
     ) -> T:
-        result = transport(self._messages_for(turn, agent_context))
+        result = transport(self._messages_for(turn, agent_context, conversation_history))
         # A terminal can pause a browser task while waiting for the user. That
         # sentinel is control flow, not model text to pass through the persona guard.
         if not isinstance(result, str):
