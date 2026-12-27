@@ -1,0 +1,2 @@
+# Optional dependency used only to regenerate deterministic selection ONNX graphs.
+onnx==1.23.2

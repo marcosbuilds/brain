@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maintainer"
+  short_description: "Evolui código com evidência, testes e mudança segura"
+  default_prompt: "Use $maintainer para revisar, diagnosticar, refatorar, projetar ou implementar código com contratos claros, risco explícito, testes significativos e verificação independente."

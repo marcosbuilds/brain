@@ -1,0 +1,19 @@
+test_budget (test_core.Tests.test_budget) ... ok
+test_chain (test_core.Tests.test_chain) ... ok
+test_delete (test_core.Tests.test_delete) ... ok
+test_expiration (test_core.Tests.test_expiration) ... ok
+test_future (test_core.Tests.test_future) ... ok
+test_instruction_rejected (test_core.Tests.test_instruction_rejected) ... ok
+test_no_cross_owner_edges (test_core.Tests.test_no_cross_owner_edges) ... ok
+test_no_personal (test_core.Tests.test_no_personal) ... ok
+test_owner (test_core.Tests.test_owner) ... ok
+test_pending (test_core.Tests.test_pending) ... ok
+test_persistence (test_core.Tests.test_persistence) ... ok
+test_revocation (test_core.Tests.test_revocation) ... ok
+test_scope (test_core.Tests.test_scope) ... ok
+test_vcl (test_core.Tests.test_vcl) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.049s
+
+OK

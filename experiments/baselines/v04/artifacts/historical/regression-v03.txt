@@ -1,0 +1,46 @@
+test_global_budget_exhaustion_is_not_called_unknown (test_agenda.AgendaTests.test_global_budget_exhaustion_is_not_called_unknown) ... ok
+test_model_proposal_is_parsed_before_retrieval (test_agenda.AgendaTests.test_model_proposal_is_parsed_before_retrieval) ... ok
+test_multi_gap_seeds_preserve_both_topics (test_agenda.AgendaTests.test_multi_gap_seeds_preserve_both_topics) ... ok
+test_no_evidence_keeps_gap_unknown (test_agenda.AgendaTests.test_no_evidence_keeps_gap_unknown) ... ok
+test_planner_prompt_contains_task_not_memory (test_agenda.AgendaTests.test_planner_prompt_contains_task_not_memory) ... ok
+test_untrusted_plan_cannot_expand_scope (test_agenda.AgendaTests.test_untrusted_plan_cannot_expand_scope) ... ok
+test_untrusted_plan_rejects_unknown_fields_and_cycles (test_agenda.AgendaTests.test_untrusted_plan_rejects_unknown_fields_and_cycles) ... ok
+test_budget (test_core.Tests.test_budget) ... ok
+test_chain (test_core.Tests.test_chain) ... ok
+test_delete (test_core.Tests.test_delete) ... ok
+test_expiration (test_core.Tests.test_expiration) ... ok
+test_future (test_core.Tests.test_future) ... ok
+test_instruction_rejected (test_core.Tests.test_instruction_rejected) ... ok
+test_no_cross_owner_edges (test_core.Tests.test_no_cross_owner_edges) ... ok
+test_no_personal (test_core.Tests.test_no_personal) ... ok
+test_owner (test_core.Tests.test_owner) ... ok
+test_pending (test_core.Tests.test_pending) ... ok
+test_persistence (test_core.Tests.test_persistence) ... ok
+test_revocation (test_core.Tests.test_revocation) ... ok
+test_scope (test_core.Tests.test_scope) ... ok
+test_vcl (test_core.Tests.test_vcl) ... ok
+test_cache_and_reasoning_usage_are_accounted_in_the_right_token_buckets (test_models.ModelAdapterTests.test_cache_and_reasoning_usage_are_accounted_in_the_right_token_buckets) ... ok
+test_cost_cap_blocks_call_before_transport (test_models.ModelAdapterTests.test_cost_cap_blocks_call_before_transport) ... ok
+test_fake_transport_parses_output_usage_and_store_false (test_models.ModelAdapterTests.test_fake_transport_parses_output_usage_and_store_false) ... ok
+test_missing_key_fails_before_budget_or_transport (test_models.ModelAdapterTests.test_missing_key_fails_before_budget_or_transport) ... ok
+test_model_price_card_mismatch_is_rejected (test_models.ModelAdapterTests.test_model_price_card_mismatch_is_rejected) ... ok
+test_timeout_keeps_reserved_amount_and_marks_spend_unknown (test_models.ModelAdapterTests.test_timeout_keeps_reserved_amount_and_marks_spend_unknown) ... ok
+test_all_day_uses_local_date_and_exclusive_end (test_temporal.TemporalTests.test_all_day_uses_local_date_and_exclusive_end) ... ok
+test_ambiguous_and_nonexistent_local_times_are_explicit (test_temporal.TemporalTests.test_ambiguous_and_nonexistent_local_times_are_explicit) ... ok
+test_clock_uses_injected_instant_and_local_day (test_temporal.TemporalTests.test_clock_uses_injected_instant_and_local_day) ... ok
+test_diary_cannot_be_inserted_as_already_confirmed (test_temporal.TemporalTests.test_diary_cannot_be_inserted_as_already_confirmed) ... ok
+test_diary_cannot_record_future_activity_or_unproven_entry (test_temporal.TemporalTests.test_diary_cannot_record_future_activity_or_unproven_entry) ... ok
+test_diary_requires_confirmation_and_evidence (test_temporal.TemporalTests.test_diary_requires_confirmation_and_evidence) ... ok
+test_dst_civil_days_are_not_fixed_24_hours (test_temporal.TemporalTests.test_dst_civil_days_are_not_fixed_24_hours) ... ok
+test_event_is_retrieved_by_overlap_with_half_open_day (test_temporal.TemporalTests.test_event_is_retrieved_by_overlap_with_half_open_day) ... ok
+test_future_occurrence_observed_today_is_not_treated_as_future_observation (test_temporal.TemporalTests.test_future_occurrence_observed_today_is_not_treated_as_future_observation) ... ok
+test_future_revision_is_hidden_until_observed (test_temporal.TemporalTests.test_future_revision_is_hidden_until_observed) ... ok
+test_latest_revision_and_cancellation_replace_old_state (test_temporal.TemporalTests.test_latest_revision_and_cancellation_replace_old_state) ... ok
+test_moved_revision_does_not_resurface_in_old_scope (test_temporal.TemporalTests.test_moved_revision_does_not_resurface_in_old_scope) ... ok
+test_owner_purpose_and_scope_filter_before_output (test_temporal.TemporalTests.test_owner_purpose_and_scope_filter_before_output) ... ok
+test_source_revocation_does_not_resurface_older_revision (test_temporal.TemporalTests.test_source_revocation_does_not_resurface_older_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.028s
+
+OK

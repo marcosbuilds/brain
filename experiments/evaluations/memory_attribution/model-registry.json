@@ -1,0 +1,186 @@
+{
+  "model": "msc_memory_attribution_experiment",
+  "version": "research-only-v1",
+  "release_status": "archived_experiment",
+  "scope": "MSC temporal same-speaker persona attribution; English research role-play only",
+  "trained_component": "binary logistic-regression head; MiniLM encoder frozen",
+  "build_sha256": "aa6cd54fad255f39aac5edba3586de53bffa0869dcc95dfcc4dbd673e672e875",
+  "bundle_size_bytes": 252145351,
+  "artifacts": {
+    "head": {
+      "path": "local/brain/models/memory-attribution/exp-msc-temporal-v1/memory_attribution_head.onnx",
+      "bytes": 6645,
+      "sha256": "3de204345709ffc639a9d7a316286694ba1e1df0da06e1bdf793d1ef02cdf42d"
+    },
+    "encoder_repository": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "encoder_revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+    "encoder_onnx_sha256": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99",
+    "tokenizer_sha256": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00"
+  },
+  "evidence": {
+    "report": "local/brain/models/memory-attribution/exp-msc-temporal-v1/report.json",
+    "summary": "experiments/evaluations/memory_attribution/README.md",
+    "test_conversations": 501,
+    "test_pairs": 22492,
+    "seeds": [
+      26017,
+      26018,
+      26019
+    ],
+    "all_seed_test_f1_gains_ci95_lower_gt_zero": true,
+    "validation_noninferiority_passed": true,
+    "onnx_max_abs_error": 6.556510925292969e-07,
+    "baseline_test_metrics": {
+      "threshold": 0.04285120591521263,
+      "f1": 0.6687058823529413,
+      "precision": 0.5375594466061392,
+      "recall": 0.8844922639160591,
+      "accuracy": 0.5617997510225858,
+      "auroc": 0.6753881689204317,
+      "auprc": 0.6745456864191539
+    },
+    "primary_seed_test_metrics": {
+      "threshold": 0.20069070160388947,
+      "f1": 0.7132683909976486,
+      "precision": 0.5731483480889656,
+      "recall": 0.9440690023119331,
+      "accuracy": 0.6204872843677752,
+      "auroc": 0.7944243435467039,
+      "auprc": 0.7899182878999864
+    },
+    "primary_seed_f1_delta_ci95": {
+      "observed_f1_delta": 0.044562508644707455,
+      "ci95_low": 0.03650858264945533,
+      "ci95_high": 0.05288892276406714,
+      "groups": 501,
+      "bootstrap_samples": 2000
+    },
+    "posthoc_grouped_ci95_deltas": {
+      "f1": {
+        "mean_delta": 0.044702856127712416,
+        "ci95_low": 0.03641263354146279,
+        "ci95_high": 0.052524461504978734
+      },
+      "auroc": {
+        "mean_delta": 0.11900721134968495,
+        "ci95_low": 0.10292726038474087,
+        "ci95_high": 0.1364586923505412
+      },
+      "auprc": {
+        "mean_delta": 0.11496522508253722,
+        "ci95_low": 0.09372692699152296,
+        "ci95_high": 0.1370011956266233
+      }
+    },
+    "all_seed_test_metrics": [
+      {
+        "seed": 26017,
+        "test": {
+          "threshold": 0.20069070160388947,
+          "f1": 0.7132683909976486,
+          "precision": 0.5731483480889656,
+          "recall": 0.9440690023119331,
+          "accuracy": 0.6204872843677752,
+          "auroc": 0.7944243435467039,
+          "auprc": 0.7899182878999864
+        },
+        "f1_delta_ci95": {
+          "observed_f1_delta": 0.044562508644707455,
+          "ci95_low": 0.03650858264945533,
+          "ci95_high": 0.05288892276406714,
+          "groups": 501,
+          "bootstrap_samples": 2000
+        }
+      },
+      {
+        "seed": 26018,
+        "test": {
+          "threshold": 0.3122584819793701,
+          "f1": 0.74059376286923,
+          "precision": 0.6395732298739089,
+          "recall": 0.8795127156322248,
+          "accuracy": 0.6919349101902899,
+          "auroc": 0.7983411233789324,
+          "auprc": 0.7893223919868911
+        },
+        "f1_delta_ci95": {
+          "observed_f1_delta": 0.0718878805162888,
+          "ci95_low": 0.06264359915663958,
+          "ci95_high": 0.08142020539164059,
+          "groups": 501,
+          "bootstrap_samples": 2000
+        }
+      },
+      {
+        "seed": 26019,
+        "test": {
+          "threshold": 0.27381712198257446,
+          "f1": 0.7279917346538884,
+          "precision": 0.6073233073768055,
+          "recall": 0.9085008002845456,
+          "accuracy": 0.6605459719011204,
+          "auroc": 0.791316569522504,
+          "auprc": 0.7908121769845404
+        },
+        "f1_delta_ci95": {
+          "observed_f1_delta": 0.05928585230094752,
+          "ci95_low": 0.05077297159847631,
+          "ci95_high": 0.06746192543367589,
+          "groups": 501,
+          "bootstrap_samples": 2000
+        }
+      }
+    ]
+  },
+  "version_policy": "Only measured behavioral gains on frozen evaluation can change model version. Rebuilds receive a new build_sha256 and keep this version unless measured behavior changes.",
+  "integration": "Research artifact only; no backend import, deployment, owner isolation, or production authorization has been evaluated.",
+  "build_id_definition": "SHA-256 of UTF-8 canonical JSON (sorted keys, compact separators) containing encoder_revision, encoder_onnx_sha256, tokenizer_sha256, onnx_head_sha256, and feature_contract_sha256.",
+  "reproducibility": {
+    "training_code_snapshot_sha256": "f485cef5c8554e9f2c3b9a7a9bbfb7cd1b83e058389ee48e17db3182c4874094",
+    "data_preparation_code_snapshot_sha256": "b219621d0cc92ea1094b14d1db05c97051e25d8a4614f79c504aaf31c1957f9a",
+    "prepared_data_sha256": {
+      "manifest.json": "cfb1b2ddcc855b2fdf647d134144fd8796b445892a93bc358b7212599b639716",
+      "train.jsonl": "bbd56844aed98c51d745077eaebe371e98ed7884801a68a452440bc8308164bc",
+      "valid.jsonl": "750e3de1358447ef35be95e84702c54ec0cad8ce887f04a9ef7a40a5c8e8fa95",
+      "test.jsonl": "e5750be2ab3cb4ec8cb879812071323f2093ece93d25727a26484efcc3b69e37"
+    },
+    "msc_archive_sha256": "e640e37cf4317cd09fc02a4cd57ef130a185f23635f4003b0cee341ffcb45e60",
+    "encoder_repository": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "encoder_revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+    "encoder_files": {
+      "model_optimized.onnx": {
+        "bytes": 235052644,
+        "sha256": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99"
+      },
+      "tokenizer.json": {
+        "bytes": 17083009,
+        "sha256": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00"
+      },
+      "tokenizer_config.json": {
+        "bytes": 1416,
+        "sha256": "0666eebf692422757e1dddf3c9fb1ded73ba3dc726c5828671fc89e45bf3609f"
+      },
+      "config.json": {
+        "bytes": 673,
+        "sha256": "c8ec081fdad2df991bf5abbf18418fec7a5cdaa421f60ffb060a30040b8c376f"
+      },
+      "special_tokens_map.json": {
+        "bytes": 964,
+        "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+      }
+    },
+    "feature_contract_sha256": "1117973551f33f95169738840e95a74e98bac7d43c3d8259a1fb8dcd1cc5716a",
+    "onnx_head_sha256": "3de204345709ffc639a9d7a316286694ba1e1df0da06e1bdf793d1ef02cdf42d",
+    "training_seeds": [
+      26017,
+      26018,
+      26019
+    ],
+    "library_versions": {
+      "numpy": "2.5.5",
+      "fastembed": "0.10.0",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0"
+    }
+  }
+}

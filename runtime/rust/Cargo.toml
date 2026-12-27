@@ -1,0 +1,30 @@
+[package]
+name = "brain-runtime"
+version = "0.1.8"
+edition = "2024"
+default-run = "brain"
+
+[features]
+default = []
+directml = ["dep:ort", "fastembed/directml"]
+
+[[bin]]
+name = "brain"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+fastembed = { version = "8.0", default-features = false, features = ["onnx", "ort-download-binaries-rustls-tls"] }
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["directml"], optional = true }
+hnsw_rs = "0.3.5"
+rusqlite = { version = "0.44", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+ureq = { version = "3.6", default-features = false, features = ["json", "rustls"] }
+zeroize = "1.9"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

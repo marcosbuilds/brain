@@ -1,0 +1,12 @@
+{
+  "status": "redacted",
+  "replayable": false,
+  "task_class": "legacy identity task",
+  "note": "Historical artifact is redacted and non-replayable. It is not a regenerated result or evidence for the neutral task.",
+  "archive": "local/brain/archive/source-snapshots.zip",
+  "archive_manifest": "local/brain/archive/source-snapshots-manifest.json",
+  "archive_member_ids": "opaque identifiers",
+  "raw_contents_retained": true,
+  "manifest_records": "member IDs, SHA-256 hashes, and byte counts",
+  "source_path_mapping": "intentionally absent; the original file-to-member mapping is not claimable"
+}

@@ -1,0 +1,37 @@
+{
+  "evidence": [
+    {
+      "id": "a01",
+      "text": "AURORA is the cognitive runtime.",
+      "source": "engineering",
+      "observed": "2026-01-01T00:00:00.000000+00:00",
+      "expires": null
+    },
+    {
+      "id": "a02",
+      "text": "The runtime schedules workers.",
+      "source": "engineering",
+      "observed": "2026-01-01T00:00:00.000000+00:00",
+      "expires": null
+    },
+    {
+      "id": "a03",
+      "text": "Workers return evidence references.",
+      "source": "engineering",
+      "observed": "2026-01-01T00:00:00.000000+00:00",
+      "expires": null
+    }
+  ],
+  "status": "evidence",
+  "trace": [
+    "authorize",
+    "recall",
+    "expand",
+    "verify",
+    "compose_evidence"
+  ],
+  "edge_steps": 3,
+  "context_chars": 419,
+  "llm_calls": 0,
+  "llm_tokens": 0
+}

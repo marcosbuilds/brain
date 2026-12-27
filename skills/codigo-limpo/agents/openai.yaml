@@ -1,0 +1,4 @@
+interface:
+  display_name: "Código Limpo"
+  short_description: "Revisa e melhora código com evidência, testes e risco"
+  default_prompt: "Use $codigo-limpo para analisar, revisar ou refatorar este código com critérios de clareza, mudança segura, testes e arquitetura durável."

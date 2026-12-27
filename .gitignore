@@ -1,20 +1,23 @@
+# Machine-local evidence, datasets, model checkpoints, caches, and browser profiles.
+local/
 .venv/
+
+# Python and test caches.
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.coverage
+*.coverage
 htmlcov/
 
-.env
-.env.*
-!.env.example
-
-local/
-models/
-*.onnx
-*.gguf
-*.safetensors
+# Downloaded model payloads belong in local/, not in source control.
+models/**/weights/
+models/**/checkpoints/
+models/**/*.onnx
+models/**/*.gguf
+models/**/*.safetensors
+models/**/*.pt
+models/**/*.pth
+models/**/*.bin
 *.sqlite3
 *.db
 *.log
-runtime/target/

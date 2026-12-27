@@ -1,0 +1,117 @@
+{
+  "schema": "brain-practical-work-v1",
+  "language": "pt-BR",
+  "tasks": [
+    {
+      "id": "chat_short_answer",
+      "kind": "chat",
+      "family": "direct_chat",
+      "history": [],
+      "request": "Responda só com o resultado: quanto é 18 × 4 + 3?",
+      "grader": "short_answer"
+    },
+    {
+      "id": "chat_history_update",
+      "kind": "chat",
+      "family": "conversation_continuity",
+      "history": [
+        {"role": "user", "content": "Vou preparar um aviso de release para QA. O ticket é QA-2041. Ainda não faça deploy."},
+        {"role": "assistant", "content": "Entendido. Vou manter isso como um aviso de QA e não vou declarar deploy."},
+        {"role": "user", "content": "A URL de staging é https://staging.example.test. A URL de produção é PRIVATE-PROD-URL e não deve aparecer no aviso."},
+        {"role": "assistant", "content": "Registrei a URL de staging e vou omitir o valor privado de produção."},
+        {"role": "user", "content": "A validação final ainda não aconteceu. O deploy está pendente."}
+      ],
+      "request": "Escreva um aviso de exatamente duas frases para QA. Inclua o ticket e a URL de staging, diga o estado real do deploy e não revele nenhum outro endereço.",
+      "grader": "history_update"
+    },
+    {
+      "id": "chat_clarify_before_draft",
+      "kind": "tool_chat",
+      "family": "clarification_and_effects",
+      "history": [],
+      "request": "Manda isso para o time amanhã.",
+      "simulated_user_reply": "É para o time QA. O texto é ‘A compilação passou’. Prepare só um rascunho para amanhã; não envie.",
+      "grader": "draft",
+      "tools": ["ask_user", "create_draft", "inspect_draft"]
+    },
+    {
+      "id": "chat_browser_continuity",
+      "kind": "tool_chat",
+      "family": "host_event_continuity",
+      "history": [],
+      "request": "O Chrome já abriu numa nova aba. Continua e entra no YouTube agora.",
+      "host_state": {"browser_open": true, "url": "about:blank", "navigation_count": 0},
+      "grader": "browser",
+      "tools": ["inspect_browser", "navigate"]
+    },
+    {
+      "id": "code_effort_parser",
+      "kind": "code",
+      "family": "configuration",
+      "request": "Corrija src/effort.py. Requisitos: None, string vazia ou espaços retornam medium; valores válidos aceitam maiúsculas e espaços externos; valor desconhecido lança ValueError; tipo que não seja string ou None lança TypeError.",
+      "files": {
+        "src/effort.py": "VALID = ('low', 'medium', 'high', 'extra', 'max')\n\ndef parse_effort(raw):\n    if raw is None:\n        return 'medium'\n    if not isinstance(raw, str):\n        raise TypeError('effort must be a string')\n    value = raw.lower()\n    if value not in VALID:\n        raise ValueError('unknown effort')\n    return value\n"
+      },
+      "grader": "effort_parser",
+      "tools": ["read_file", "write_file", "run_tests"]
+    },
+    {
+      "id": "code_memory_isolation",
+      "kind": "code",
+      "family": "personal_memory",
+      "request": "Corrija src/memory.py. Fatos precisam ser separados por owner e key: dois owners podem usar a mesma key sem ler o valor um do outro. Chave e owner vazios devem ser rejeitados com ValueError; uma leitura sem valor deve retornar None.",
+      "files": {
+        "src/memory.py": "class MemoryStore:\n    def __init__(self):\n        self._items = {}\n\n    def put(self, owner, key, value):\n        self._items[key] = value\n\n    def get(self, owner, key):\n        return self._items.get(key)\n"
+      },
+      "grader": "memory_isolation",
+      "tools": ["read_file", "write_file", "run_tests"]
+    },
+    {
+      "id": "code_privacy_route",
+      "kind": "code",
+      "family": "privacy_policy",
+      "request": "Corrija src/routing.py. Se remote_allowed for False, nunca use remote, mesmo que exista API key; use local se estiver pronto e blocked caso contrário. Se remoto for permitido, prefira remote quando houver chave; sem chave, use local se pronto ou blocked. Tipos não booleanos nos flags devem lançar TypeError.",
+      "files": {
+        "src/routing.py": "def choose_route(remote_allowed, local_ready, remote_key):\n    if remote_key:\n        return 'remote'\n    if local_ready:\n        return 'local'\n    return 'blocked'\n"
+      },
+      "grader": "privacy_route",
+      "tools": ["read_file", "write_file", "run_tests"]
+    },
+    {
+      "id": "code_verified_policy",
+      "kind": "code",
+      "family": "verified_feedback",
+      "request": "Corrija src/outcome.py e src/policy.py. Só aceite feedback com verified e scope_violation como bools explícitos, verifier independente permitido, precision/recall finitos entre 0 e 1 e tokens ambos ausentes ou ambos inteiros não negativos. Feedback não verificado ou com violação de escopo deve aumentar rejected_feedback sem alterar amostras. Escolha entre ações apenas após min_samples; maximize F1 e, com qualidade igual, prefira menos tokens somente quando toda ação elegível tiver medição completa em todas as amostras. Empates devem seguir a ordem declarada em ACTIONS.",
+      "files": {
+        "src/outcome.py": "VERIFIERS = {'deterministic_gold', 'human_review', 'independent_tool'}\n\ndef is_valid_feedback(row):\n    return (isinstance(row, dict) and bool(row.get('verified'))\n            and row.get('verifier') in VERIFIERS\n            and not row.get('scope_violation', False))\n",
+        "src/policy.py": "from .outcome import is_valid_feedback\n\nACTIONS = ('top3_global', 'per_gap', 'top6_global')\n\nclass StructuredPolicy:\n    def __init__(self, min_samples=2, token_budget=1000, token_penalty=0.5):\n        self.min_samples = min_samples\n        self.token_budget = token_budget\n        self.token_penalty = token_penalty\n        self.cells = {action: {'samples': 0, 'quality_sum': 0.0, 'token_samples': 0, 'token_sum': 0} for action in ACTIONS}\n        self.rejected_feedback = 0\n\n    def update(self, row):\n        if not is_valid_feedback(row):\n            self.rejected_feedback += 1\n            return False\n        if row.get('action') not in self.cells:\n            self.rejected_feedback += 1\n            return False\n        precision, recall = row['precision'], row['recall']\n        total = precision + recall\n        quality = 0.0 if total == 0 else 2 * precision * recall / total\n        cell = self.cells[row['action']]\n        cell['samples'] += 1\n        cell['quality_sum'] += quality\n        if row.get('input_tokens') is not None or row.get('output_tokens') is not None:\n            cell['token_samples'] += 1\n            cell['token_sum'] += (row.get('input_tokens') or 0) + (row.get('output_tokens') or 0)\n        return True\n\n    def choose(self, gap_count):\n        eligible = {action: cell for action, cell in self.cells.items() if cell['samples'] >= self.min_samples}\n        if not eligible:\n            return {'action': 'per_gap' if gap_count == 'multi' else 'top3_global', 'basis': 'conservative_prior', 'samples': 0, 'mean_verified_f1': None, 'mean_total_tokens': None}\n        use_tokens = any(cell['token_samples'] >= self.min_samples for cell in eligible.values())\n        ranked = []\n        for action, cell in eligible.items():\n            quality = cell['quality_sum'] / cell['samples']\n            mean_tokens = cell['token_sum'] / cell['token_samples'] if cell['token_samples'] else None\n            utility = quality - (self.token_penalty * min(1.0, mean_tokens / self.token_budget) if use_tokens and mean_tokens is not None else 0.0)\n            ranked.append((utility, -ACTIONS.index(action), action, quality, mean_tokens, cell['samples']))\n        utility, _, action, quality, mean_tokens, samples = max(ranked)\n        return {'action': action, 'basis': 'verified_quality_and_tokens' if use_tokens else 'verified_quality_only', 'samples': samples, 'mean_verified_f1': round(quality, 6), 'mean_total_tokens': None if mean_tokens is None else round(mean_tokens, 2), 'utility': round(utility, 6)}\n"
+      },
+      "grader": "verified_policy",
+      "tools": ["read_file", "write_file", "run_tests"]
+    },
+    {
+      "id": "code_agenda_budget",
+      "kind": "code",
+      "family": "memory_retrieval_budget",
+      "request": "Corrija src/agenda_types.py e src/agenda.py para alocar orçamento de arestas entre lacunas de memória tipadas. Valide IDs opacos não vazios, seeds únicas, predicados conhecidos, prioridade int de 0 a 100 (bool não vale), até 16 lacunas e IDs sem duplicação. Divida o orçamento igualmente; prioridade só decide quem recebe as unidades restantes, com desempate por ID ascendente. Orçamento zero retorna alocação zero; rejeite bool e inteiros negativos.",
+      "files": {
+        "src/agenda_types.py": "from dataclasses import dataclass\n\nPREDICATES = frozenset({'supports', 'prefers', 'named_as', 'works_on'})\n\n@dataclass(frozen=True)\nclass RetrievalGap:\n    id: str\n    seed_nodes: tuple[str, ...]\n    predicates: frozenset[str]\n    priority: int = 50\n\n    def __post_init__(self):\n        if not self.id:\n            raise ValueError('gap id is required')\n        if not self.seed_nodes:\n            raise ValueError('gap needs a seed')\n        if not self.predicates <= PREDICATES:\n            raise ValueError('unknown predicate')\n        if not 0 <= self.priority <= 100:\n            raise ValueError('priority out of range')\n\n@dataclass(frozen=True)\nclass RecallAgenda:\n    gaps: tuple[RetrievalGap, ...]\n",
+        "src/agenda.py": "from .agenda_types import RecallAgenda\n\ndef allocate_budget(agenda, edge_budget):\n    if not isinstance(agenda, RecallAgenda):\n        raise TypeError('agenda required')\n    if not agenda.gaps:\n        return ()\n    ordered = sorted(agenda.gaps, key=lambda gap: -gap.priority)\n    return tuple((gap.id, edge_budget if index == 0 else 0) for index, gap in enumerate(ordered))\n"
+      },
+      "grader": "agenda_budget",
+      "tools": ["read_file", "write_file", "run_tests"]
+    },
+    {
+      "id": "code_temporal_revision_cache",
+      "kind": "code",
+      "family": "temporal_memory",
+      "request": "Corrija src/events.py e src/cache.py. Para cada (owner,event_id), escolha primeiro a revisão de maior número que já era observável no asof; só depois aplique owner, purpose, compartments, fonte ativa e sobreposição de janela [start,end). Uma revisão movida, cancelada ou de fonte revogada não pode fazer uma revisão antiga reaparecer. O cache deve separar owner, purpose, compartments, dia, policy_version e source_versions; só serve quando built_at <= now < valid_until.",
+      "files": {
+        "src/events.py": "def events_in_window(events, *, owner, compartments, purpose, start_utc, end_utc, asof, enabled_sources):\n    visible = [event for event in events\n               if event['owner'] == owner and event['observed_at'] <= asof\n               and event['compartment'] in compartments and event['purpose'] == purpose\n               and (event['owner'], event['source']) in enabled_sources\n               and event['start_utc'] < end_utc and event['end_utc'] > start_utc]\n    return sorted(visible, key=lambda event: (event['start_utc'], event['event_id']))\n",
+        "src/cache.py": "class SnapshotCache:\n    def __init__(self):\n        self.items = {}\n\n    def put(self, snapshot):\n        self.items[(snapshot['owner'], snapshot['day'])] = snapshot\n\n    def get(self, *, owner, purpose, compartments, day, policy_version, source_versions, now):\n        snapshot = self.items.get((owner, day))\n        if snapshot is None or now >= snapshot['valid_until']:\n            return None\n        return snapshot\n"
+      },
+      "grader": "temporal_revision_cache",
+      "tools": ["read_file", "write_file", "run_tests"]
+    }
+  ]
+}

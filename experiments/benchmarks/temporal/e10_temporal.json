@@ -1,0 +1,50 @@
+{
+  "experiment": "E10-clock-conformance",
+  "status": "deterministic implementation checks; not a model comparison",
+  "cases": 10,
+  "passed": 10,
+  "failed": 0,
+  "clock_source": "fixed synthetic instants",
+  "checks": [
+    {
+      "case": "Belem date differs from UTC date",
+      "status": "passed"
+    },
+    {
+      "case": "Belem day interval begins at UTC-3 local midnight",
+      "status": "passed"
+    },
+    {
+      "case": "spring DST civil day is 23 hours",
+      "status": "passed"
+    },
+    {
+      "case": "fall DST civil day is 25 hours",
+      "status": "passed"
+    },
+    {
+      "case": "ambiguous wall time requires explicit fold",
+      "status": "passed"
+    },
+    {
+      "case": "fold values produce distinct instants",
+      "status": "passed"
+    },
+    {
+      "case": "nonexistent wall time is rejected",
+      "status": "passed"
+    },
+    {
+      "case": "one-day all-day interval has exclusive end",
+      "status": "passed"
+    },
+    {
+      "case": "interval bounds are half-open",
+      "status": "passed"
+    },
+    {
+      "case": "event crossing midnight intersects both civil days",
+      "status": "passed"
+    }
+  ]
+}

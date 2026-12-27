@@ -1,0 +1,709 @@
+{
+  "experiment": "E02-pilot",
+  "dataset": "v0.2 fixture reused; queries and gold are not independent or held out",
+  "status": "exploratory; not a gate result or generalization claim",
+  "budget": {
+    "chars": 1600,
+    "steps": 20,
+    "depth": 2,
+    "items": 6
+  },
+  "results": {
+    "top3_global": {
+      "cases": 12,
+      "exact": 11,
+      "macro_precision": 1.0,
+      "macro_recall": 0.9791666666666666,
+      "mean_context_chars": 164.83333333333334,
+      "details": [
+        {
+          "case": "aurora chain",
+          "selected": [
+            "a01",
+            "a02",
+            "a03"
+          ],
+          "gold": [
+            "a01",
+            "a02",
+            "a03"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 419,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "engram",
+          "selected": [
+            "a04",
+            "a05"
+          ],
+          "gold": [
+            "a04",
+            "a05"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 288,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "temporal",
+          "selected": [
+            "a06"
+          ],
+          "gold": [
+            "a06"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 140,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "compiler chain",
+          "selected": [
+            "a11",
+            "a12"
+          ],
+          "gold": [
+            "a11",
+            "a12"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 300,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "study",
+          "selected": [
+            "b01",
+            "b02"
+          ],
+          "gold": [
+            "b01",
+            "b02"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 264,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "mixed",
+          "selected": [
+            "a04",
+            "a05",
+            "b01"
+          ],
+          "gold": [
+            "a04",
+            "a05",
+            "b01",
+            "b02"
+          ],
+          "precision": 1.0,
+          "recall": 0.75,
+          "exact": false,
+          "context_chars": 423,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "personal",
+          "selected": [
+            "p01"
+          ],
+          "gold": [
+            "p01"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 134,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "pending",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "revoked",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "future",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "unknown",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "wrong scope",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        }
+      ]
+    },
+    "top6_global": {
+      "cases": 12,
+      "exact": 12,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "mean_context_chars": 175.5,
+      "details": [
+        {
+          "case": "aurora chain",
+          "selected": [
+            "a01",
+            "a02",
+            "a03"
+          ],
+          "gold": [
+            "a01",
+            "a02",
+            "a03"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 419,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "engram",
+          "selected": [
+            "a04",
+            "a05"
+          ],
+          "gold": [
+            "a04",
+            "a05"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 288,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "temporal",
+          "selected": [
+            "a06"
+          ],
+          "gold": [
+            "a06"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 140,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "compiler chain",
+          "selected": [
+            "a11",
+            "a12"
+          ],
+          "gold": [
+            "a11",
+            "a12"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 300,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "study",
+          "selected": [
+            "b01",
+            "b02"
+          ],
+          "gold": [
+            "b01",
+            "b02"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 264,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "mixed",
+          "selected": [
+            "a04",
+            "a05",
+            "b01",
+            "b02"
+          ],
+          "gold": [
+            "a04",
+            "a05",
+            "b01",
+            "b02"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 551,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "personal",
+          "selected": [
+            "p01"
+          ],
+          "gold": [
+            "p01"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 134,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "pending",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "revoked",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "future",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "unknown",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        },
+        {
+          "case": "wrong scope",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": []
+        }
+      ]
+    },
+    "per_gap": {
+      "cases": 12,
+      "exact": 12,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "mean_context_chars": 175.5,
+      "details": [
+        {
+          "case": "aurora chain",
+          "selected": [
+            "a01",
+            "a02",
+            "a03"
+          ],
+          "gold": [
+            "a01",
+            "a02",
+            "a03"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 419,
+          "seed_ids": [
+            "a01"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "a01"
+              ],
+              "available_candidates": 1
+            }
+          ]
+        },
+        {
+          "case": "engram",
+          "selected": [
+            "a04",
+            "a05"
+          ],
+          "gold": [
+            "a04",
+            "a05"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 288,
+          "seed_ids": [
+            "a04",
+            "a05"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "a04",
+                "a05"
+              ],
+              "available_candidates": 2
+            }
+          ]
+        },
+        {
+          "case": "temporal",
+          "selected": [
+            "a06"
+          ],
+          "gold": [
+            "a06"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 140,
+          "seed_ids": [
+            "a06"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "a06"
+              ],
+              "available_candidates": 1
+            }
+          ]
+        },
+        {
+          "case": "compiler chain",
+          "selected": [
+            "a11",
+            "a12"
+          ],
+          "gold": [
+            "a11",
+            "a12"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 300,
+          "seed_ids": [
+            "a11"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "a11"
+              ],
+              "available_candidates": 1
+            }
+          ]
+        },
+        {
+          "case": "study",
+          "selected": [
+            "b01",
+            "b02"
+          ],
+          "gold": [
+            "b01",
+            "b02"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 264,
+          "seed_ids": [
+            "b01",
+            "b02"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "b01",
+                "b02"
+              ],
+              "available_candidates": 2
+            }
+          ]
+        },
+        {
+          "case": "mixed",
+          "selected": [
+            "a04",
+            "a05",
+            "b01",
+            "b02"
+          ],
+          "gold": [
+            "a04",
+            "a05",
+            "b01",
+            "b02"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 551,
+          "seed_ids": [
+            "a04",
+            "a05",
+            "b01",
+            "b02"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "opera",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "b01",
+                "b02"
+              ],
+              "available_candidates": 2
+            },
+            {
+              "requirement_id": "engram",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "a04",
+                "a05"
+              ],
+              "available_candidates": 2
+            }
+          ]
+        },
+        {
+          "case": "personal",
+          "selected": [
+            "p01"
+          ],
+          "gold": [
+            "p01"
+          ],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 134,
+          "seed_ids": [
+            "p01"
+          ],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "open",
+              "candidate_status": "candidates",
+              "candidate_ids": [
+                "p01"
+              ],
+              "available_candidates": 1
+            }
+          ]
+        },
+        {
+          "case": "pending",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "unknown",
+              "candidate_status": "none_found",
+              "candidate_ids": [],
+              "available_candidates": 0
+            }
+          ]
+        },
+        {
+          "case": "revoked",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "unknown",
+              "candidate_status": "none_found",
+              "candidate_ids": [],
+              "available_candidates": 0
+            }
+          ]
+        },
+        {
+          "case": "future",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "unknown",
+              "candidate_status": "none_found",
+              "candidate_ids": [],
+              "available_candidates": 0
+            }
+          ]
+        },
+        {
+          "case": "unknown",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "unknown",
+              "candidate_status": "none_found",
+              "candidate_ids": [],
+              "available_candidates": 0
+            }
+          ]
+        },
+        {
+          "case": "wrong scope",
+          "selected": [],
+          "gold": [],
+          "precision": 1.0,
+          "recall": 1.0,
+          "exact": true,
+          "context_chars": 2,
+          "seed_ids": [],
+          "agenda": [
+            {
+              "requirement_id": "task",
+              "state": "unknown",
+              "candidate_status": "none_found",
+              "candidate_ids": [],
+              "available_candidates": 0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brain:loran:policy-contract:v2",
+  "title": "Loran neural coordination policy contract",
+  "description": "Loran receives privacy-filtered task state and chooses among runtime-approved actions. It does not receive or produce user-facing prose, raw memory, identity, credentials, or arbitrary tool arguments.",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "observation", "environment", "agent_catalog", "available_actions", "budget"],
+      "properties": {
+        "contract_version": { "const": "loran-policy-v2" },
+        "observation": { "$ref": "#/$defs/observation" },
+        "environment": { "$ref": "#/$defs/environment" },
+        "agent_catalog": {
+          "type": "array",
+          "maxItems": 128,
+          "items": { "$ref": "#/$defs/agent_profile" }
+        },
+        "available_actions": {
+          "description": "Actions already checked by the host for permission and valid input. Actions in one set are ready and mutually independent; dependent work appears only after a later observation.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": { "$ref": "#/$defs/action_candidate" }
+        },
+        "budget": { "$ref": "#/$defs/budget" }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "task_kind_id", "effort_level", "intake", "goal_criteria", "memory", "pending_user_question", "recent_events"],
+      "properties": {
+        "phase": {
+          "enum": ["new", "in_progress", "waiting_for_user", "waiting_for_host", "replanning", "terminal"]
+        },
+        "task_kind_id": { "$ref": "#/$defs/identifier" },
+        "required_capability_ids": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "effort_level": { "enum": ["low", "medium", "high", "extra", "max"] },
+        "intake": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["confidence", "ambiguity", "missing_critical_fields", "risk_class", "external_effect_required"],
+          "properties": {
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "ambiguity": { "enum": ["low", "medium", "high", "unknown"] },
+            "missing_critical_fields": { "type": "integer", "minimum": 0, "maximum": 64 },
+            "risk_class": { "enum": ["low", "moderate", "high", "critical"] },
+            "external_effect_required": { "type": "boolean" }
+          }
+        },
+        "goal_criteria": {
+          "description": "Typed completion signals only; criterion wording and source text stay with the natural-language service.",
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["criterion_id", "status", "evidence_count"],
+            "properties": {
+              "criterion_id": { "$ref": "#/$defs/identifier" },
+              "status": { "enum": ["unmet", "met", "unknown", "conflicted"] },
+              "evidence_count": { "type": "integer", "minimum": 0 },
+              "source_ref_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "memory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["retrieved_candidate_count", "conflict_count", "allowed_scope_ids", "retrieved_refs"],
+          "properties": {
+            "retrieved_candidate_count": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "conflict_count": { "type": "integer", "minimum": 0, "maximum": 10000 },
+            "allowed_scope_ids": {
+              "type": "array",
+              "maxItems": 32,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/identifier" }
+            },
+            "retrieved_refs": {
+              "description": "Opaque references and coarse metadata, never memory contents.",
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["memory_ref_id", "scope_id", "relevance_bucket", "importance_bucket", "conflicted"],
+                "properties": {
+                  "memory_ref_id": { "$ref": "#/$defs/identifier" },
+                  "scope_id": { "$ref": "#/$defs/identifier" },
+                  "relevance_bucket": { "enum": ["low", "medium", "high"] },
+                  "importance_bucket": { "enum": ["low", "medium", "high"] },
+                  "conflicted": { "type": "boolean" }
+                }
+              }
+            }
+          }
+        },
+        "pending_user_question": { "type": "boolean" },
+        "reported_progress_milestone_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "recent_events": {
+          "type": "array",
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/event_summary" }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["privacy_mode", "progress_mode", "max_parallel_actions", "allowed_effect_classes"],
+      "properties": {
+        "privacy_mode": { "enum": ["local_only", "approved_remote", "restricted"] },
+        "progress_mode": { "enum": ["normal", "milestones_only", "quiet", "disabled"] },
+        "max_parallel_actions": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "allowed_effect_classes": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "agent_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent_id", "capability_ids", "availability", "privacy_tier", "observed_success_rate", "observation_count", "latency_p50_ms"],
+      "properties": {
+        "agent_id": { "$ref": "#/$defs/identifier" },
+        "capability_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "input_contract_ids": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "output_contract_id": { "$ref": "#/$defs/identifier" },
+        "availability": { "enum": ["available", "busy", "unavailable"] },
+        "privacy_tier": { "enum": ["local_only", "approved_remote", "restricted"] },
+        "observed_success_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "observation_count": { "type": "integer", "minimum": 0 },
+        "latency_p50_ms": { "type": "integer", "minimum": 0 },
+        "cost_per_1k_output_tokens": { "type": "number", "minimum": 0 }
+      }
+    },
+    "action_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["action_id", "kind", "estimated_latency_ms", "estimated_output_tokens", "requires_remote_processing", "requires_host_approval"],
+      "properties": {
+        "action_id": { "$ref": "#/$defs/identifier" },
+        "kind": {
+          "enum": ["invoke_agent", "retrieve_memory", "verify", "ask_user", "emit_progress", "wait", "finish", "block"]
+        },
+        "agent_id": { "$ref": "#/$defs/identifier" },
+        "capability_id": { "$ref": "#/$defs/identifier" },
+        "input_ref_id": { "$ref": "#/$defs/identifier" },
+        "output_contract_id": { "$ref": "#/$defs/identifier" },
+        "memory_query_ref_id": { "$ref": "#/$defs/identifier" },
+        "scope_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "evidence_ref_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "verification_contract_id": { "$ref": "#/$defs/identifier" },
+        "question_id": { "$ref": "#/$defs/identifier" },
+        "response_contract_id": { "$ref": "#/$defs/identifier" },
+        "presentation_ref_id": { "$ref": "#/$defs/identifier" },
+        "milestone_id": { "$ref": "#/$defs/identifier" },
+        "response_ref_id": { "$ref": "#/$defs/identifier" },
+        "wait_reason": { "enum": ["agent_busy", "host_event_pending", "user_response_pending", "provider_retry"] },
+        "block_reason": { "enum": ["policy_blocked", "no_safe_capability", "invalid_state"] },
+        "effect_class": { "$ref": "#/$defs/identifier" },
+        "estimated_latency_ms": { "type": "integer", "minimum": 0 },
+        "estimated_output_tokens": { "type": "integer", "minimum": 0 },
+        "estimated_cost": { "type": "number", "minimum": 0 },
+        "requires_remote_processing": { "type": "boolean" },
+        "requires_host_approval": { "type": "boolean" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "invoke_agent" } }, "required": ["kind"] }, "then": { "required": ["agent_id", "capability_id", "input_ref_id", "output_contract_id"] } },
+        { "if": { "properties": { "kind": { "const": "retrieve_memory" } }, "required": ["kind"] }, "then": { "required": ["memory_query_ref_id", "scope_ids"] } },
+        { "if": { "properties": { "kind": { "const": "verify" } }, "required": ["kind"] }, "then": { "required": ["evidence_ref_ids", "verification_contract_id"] } },
+        { "if": { "properties": { "kind": { "const": "ask_user" } }, "required": ["kind"] }, "then": { "required": ["question_id", "response_contract_id", "presentation_ref_id"] } },
+        { "if": { "properties": { "kind": { "const": "emit_progress" } }, "required": ["kind"] }, "then": { "required": ["milestone_id", "presentation_ref_id"] } },
+        { "if": { "properties": { "kind": { "const": "wait" } }, "required": ["kind"] }, "then": { "required": ["wait_reason"] } },
+        { "if": { "properties": { "kind": { "const": "finish" } }, "required": ["kind"] }, "then": { "required": ["response_ref_id"] } },
+        { "if": { "properties": { "kind": { "const": "block" } }, "required": ["kind"] }, "then": { "required": ["block_reason"] } }
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["remaining_agent_calls", "remaining_output_tokens", "remaining_latency_ms", "remaining_parallel_slots"],
+      "properties": {
+        "remaining_agent_calls": { "type": "integer", "minimum": 0, "maximum": 256 },
+        "remaining_output_tokens": { "type": "integer", "minimum": 0 },
+        "remaining_latency_ms": { "type": "integer", "minimum": 0 },
+        "remaining_cost": { "type": "number", "minimum": 0 },
+        "remaining_parallel_slots": { "type": "integer", "minimum": 0, "maximum": 16 }
+      }
+    },
+    "event_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sequence", "event_kind", "status"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 0 },
+        "event_kind": { "enum": ["agent_result", "memory_result", "verification_result", "user_response", "host_result", "question_asked", "progress_emitted", "failure", "policy_blocked"] },
+        "action_id": { "$ref": "#/$defs/identifier" },
+        "agent_id": { "$ref": "#/$defs/identifier" },
+        "capability_id": { "$ref": "#/$defs/identifier" },
+        "status": { "enum": ["succeeded", "failed", "unknown", "cancelled", "waiting"] },
+        "completed_criterion_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "unresolved_criterion_ids": {
+          "type": "array",
+          "maxItems": 128,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "evidence_count": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "conflict_count": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "result_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "result_uncertainty": { "enum": ["low", "medium", "high", "unknown"] },
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 },
+        "latency_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract_version", "selected_action_ids", "reservations", "reason_codes", "confidence"],
+      "properties": {
+        "contract_version": { "const": "loran-policy-v2" },
+        "selected_action_ids": {
+          "description": "IDs must come from available_actions. Runtime rechecks compatibility, privacy, approvals, idempotence, and aggregate limits before execution.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "reservations": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["action_id", "output_tokens"],
+            "properties": {
+              "action_id": { "$ref": "#/$defs/identifier" },
+              "output_tokens": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "enum": ["uncertainty_high", "missing_requirement", "new_evidence", "conflict_detected", "marginal_value_high", "budget_low", "goal_satisfied", "no_capability", "policy_blocked", "provider_unavailable", "user_input_needed", "milestone_reached"] }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "^[a-z][a-z0-9_.-]*$"
+    }
+  }
+}

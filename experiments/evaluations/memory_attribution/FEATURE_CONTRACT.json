@@ -1,0 +1,41 @@
+{
+  "contract_version": "memory_attribution-feature-1",
+  "model": "msc_memory_attribution_experiment",
+  "task": "same-speaker persona attribution from prior turns and current utterance",
+  "input_text": {
+    "prior_history": "Up to 12 earlier turns spoken by the same speaker. The current utterance is excluded.",
+    "current_turn": "The current speaker's utterance. Its persona annotation is a training label, not an input feature.",
+    "encoder_text_template": "Prior turns by this speaker: {prior_history}\nCurrent utterance: {current_turn}",
+    "candidate": "One persona fact candidate; use the exact fact string from the memory candidate.",
+    "owner_id": "Not an input to the model. Resolve tenant identity and memory namespace in the trusted serving layer."
+  },
+  "encoder": {
+    "requested_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "fastembed_artifact": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+    "dimension": 384,
+    "normalization": "L2 per vector"
+  },
+  "head_input": {
+    "name": "pair_features",
+    "dtype": "float32",
+    "shape": ["N", 1537],
+    "layout": [
+      {"name": "context_embedding", "start": 0, "length": 384},
+      {"name": "candidate_embedding", "start": 384, "length": 384},
+      {"name": "absolute_difference", "start": 768, "length": 384},
+      {"name": "elementwise_product", "start": 1152, "length": 384},
+      {"name": "cosine_similarity", "start": 1536, "length": 1}
+    ]
+  },
+  "head_output": {
+    "name": "probability",
+    "dtype": "float32",
+    "shape": ["N", 1],
+    "primary_seed_threshold_from_validation": 0.20069070160388947
+  },
+  "privacy": {
+    "shared_weights_contain_customer_data": false,
+    "model_has_mutable_per_user_state": false,
+    "serving_must_enforce_owner_scoped_memory": true
+  }
+}

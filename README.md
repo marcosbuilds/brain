@@ -1,32 +1,76 @@
 # Brain
 
-Brain is an experimental Python research package maintained separately from AIvyn. This repository is for studying its current, source-controlled components; it does not claim production readiness or integration with AIvyn.
+Brain é um projeto independente de runtime, modelos e pesquisa. Loran é seu
+primeiro modelo de coordenação planejado, sujeito a gates de evidência e
+integração com um host. Nenhum produto hospedeiro está integrado hoje.
 
-## Scope
+## Mapa do projeto
 
-The Python runtime is organized around typed memory, local perception, planning, and a policy-checked handoff to a host model. The repository contains runtime code, small universal manifests, and tests. It does not include model weights, datasets, user records, service credentials, or a production deployment.
+| Área | Conteúdo |
+|---|---|
+| `braincore/` | Runtime Python ativo do laboratório |
+| `runtime/rust/` | Protótipo Rust separado, versão `0.1.8`; não é Loran |
+| `models/` | Planejamento, contratos, treino e avaliação de cada modelo |
+| `experiments/benchmarks/` | Medições e probes por tema |
+| `experiments/evaluations/` | Estudos de esforço, memória, trabalho prático e regressão |
+| `experiments/protocols/` | Pacotes de protocolo E25, E26 e E27 |
+| `experiments/integrations/` | Pontes e gateways experimentais |
+| `services/api/` | Adaptador HTTP da Brain, isolado de qualquer API hospedeira |
+| `lab/` | Ferramentas locais de interação, browser e terminal |
+| `data/`, `docs/`, `skills/`, `tests/` | Dados de referência versionados, documentação, skills e testes |
 
-The behavior manifest contains local source identifiers. They do not, by themselves, establish independent validation of each rule.
+Comece em [modelos da Brain](models/README.md), [planejamento do Loran](models/loran/README.md), [experimentos](experiments/README.md) ou [handoff](docs/handoff.md).
 
-Provider adapters, model experiments, browser laboratory code, and the inactive Rust prototype are not part of this release.
+## Estado de Loran
 
-## Development
+- Identificação de trabalho: `Loran 0.0-alpha.1`; não há release estável nem
+  versão aprovada para produção.
+- Os nomes `v1` e `v2` identificam checkpoints ou rodadas de pesquisa, não
+  versões lançadas.
+- O primeiro checkpoint ONNX empatou com uma regra fixa nos dados sintéticos.
+  Os estudos de desenvolvimento ainda não demonstram vantagem dos pesos.
+- A coleta atual não contém outcomes contrafactuais e famílias independentes
+  suficientes para o treino novo. A avaliação confirmatória mais recente
+  interrompeu na pré-checagem por falha do provedor, sem score.
+- A meta de 4× é hipótese de avaliação, não resultado. Gate B permanece fechado
+  e nenhuma promoção está aprovada.
 
-Use Python 3.10 or newer. On Windows, install the IANA time-zone data dependency before running the suite:
+O [plano e os gates](models/loran/PLAN.md) definem o trabalho seguinte. Os
+[resultados](models/loran/RESULTS.md) separam evidência observada, falhas
+operacionais e limites. Código e avaliações ficam organizados em
+`models/loran/`; pesos e execuções locais ficam em `local/brain/models/loran/`
+e `local/brain/experiments/`.
+
+## Limites entre runtime e modelo
+
+- `braincore/` executa regras, memória e ferramentas do laboratório. Não
+  carrega os pesos de Loran como controlador neural integrado.
+- `runtime/rust/` é um protótipo experimental distinto; `0.1.8` identifica o
+  runtime, não o modelo.
+- `models/loran/` é dono do contrato experimental, código de treino e
+  avaliações. Um arquivo ou benchmark aqui não implica integração.
+- `services/api/` anuncia o runtime Brain e se adapta ao CLI. Não publica o
+  modelo Loran como pronto.
+
+## Estado local
+
+Arquivos locais e gerados da Brain ficam em `local/brain/`: datasets e modelos
+em `data/` e `models/`, estado de runtime em `runtime/`, e estudos em
+`experiments/`. Nada dessa pasta é fonte de deploy. A saída Rust fica em
+`local/build-artifacts/brain/rust-target/`.
+
+## Verificação local
+
+No PowerShell, prepare o ambiente e execute a partir da raiz do repositório:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s experiments\baselines\v04\tests -v
 ```
 
-From Linux or macOS, activate the environment and run:
-
-```sh
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
-
-## License and credit
-
-The source code is available under [Apache-2.0](LICENSE). Product terms and brand assets are separate. Brain is maintained by [@itsmarcos](https://github.com/itsmarcos) and is associated with the public [AIvyn repository](https://github.com/marcosbuilds/AIvyn).
+Os testes de software verificam contratos e regressões; não demonstram ganho
+prático, qualidade geral ou prontidão de Loran. Para instalar um ambiente
+isolado da Brain, crie `.venv/` na raiz do repositório e instale
+`requirements.txt` nele.

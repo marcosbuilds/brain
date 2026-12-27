@@ -1,0 +1,167 @@
+{
+  "schema": "brain-runtime-manifest-v5",
+  "id": "brain-runtime-rust-lab",
+  "name": "Brain Runtime Rust Lab",
+  "version": "0.1.8",
+  "purpose": "Experimental runtime for scoped memory, task continuity, effort orchestration, clarification, and host execution evidence. It is not the Loran neural model.",
+  "loran_model": {
+    "id": "loran",
+    "status": "weights_not_present",
+    "role": "The first Brain model: a neural coordination policy over structured task state and an available action catalog. Loran selects specialist agents and runtime-approved actions, budgets effort, and decides whether to verify, ask, report progress, continue, or stop. Specialists supply domain expertise and user-facing language; Loran need not contain their knowledge or generate Portuguese. This experimental Rust runtime does not contain or execute Loran weights. The contract is models/loran/contracts/policy-contract.schema.json."
+  },
+  "implementation": {
+    "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "encoder_revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+    "dimensions": 384,
+    "execution": "ONNX Runtime on CPU by default; experimental DirectML with CPU fallback on Windows",
+    "candidate_index": "HNSW and lexical statistics per memory scope",
+    "storage": "SQLite; content, source reference, privacy and embedding per memory",
+    "ranking": "BM25 and semantic candidate ranks fused by reciprocal rank fusion; semantic rank includes recency and importance; remote recall expands its HNSW candidate window or uses an exact permitted-memory fallback when underfilled"
+  },
+  "memory_scopes": [
+    "general: isolated by environment",
+    "personal: isolated by environment and owner"
+  ],
+  "chat_memory": {
+    "configuration": "BRAIN_CHAT_MEMORY_MODE",
+    "default": "off",
+    "modes": {
+      "off": "Chat does not automatically persist user turns.",
+      "user_episodes": "Persists completed user turns as personal episodes; BRAIN_PRIVACY_MODE determines whether remote recall may use them."
+    }
+  },
+  "task_memory": {
+    "configuration": "BRAIN_TASK_MEMORY_MODE",
+    "default": "off",
+    "modes": {
+      "off": "Do not persist task objectives or execution events.",
+      "host_events": "Persist the original objective, latest request, proposed action steps, and host execution events in SQLite, scoped by environment and owner. Privacy follows BRAIN_PRIVACY_MODE."
+    },
+    "completion_rule": "A proposal never proves an effect. Host success requires a non-empty evidence reference. The latest host state replaces the prior planned state for each action.",
+    "resume": "Send the same task_id after restarting the process; platform_id and version must match the original task context."
+  },
+  "effort_control": {
+    "request_field": "user_message.effort_level",
+    "default": "medium",
+    "levels": {
+      "low": {"memory_items": 3, "execution_events": 8, "backend_calls": 1, "max_output_tokens": 512},
+      "medium": {"memory_items": 6, "execution_events": 16, "backend_calls": 1, "max_output_tokens": 768},
+      "high": {"memory_items": 8, "execution_events": 24, "backend_calls": 3, "max_output_tokens": 1536, "stage_budgets": {"planner": 512, "critic": 512, "synthesizer": 512}},
+      "extra": {"memory_items": 10, "execution_events": 28, "backend_calls": 4, "max_output_tokens": 3072, "stage_budgets": {"planner": 768, "task_specialist": 768, "critic": 768, "synthesizer": 768}},
+      "max": {"memory_items": 12, "execution_events": 32, "backend_calls": 5, "max_output_tokens": 4864, "stage_budgets": {"planner": 768, "task_specialist": 1024, "skill_specialist": 1024, "critic": 1024, "synthesizer": 1024}}
+    },
+    "provider_independent": true,
+    "research_basis": [
+      "https://arxiv.org/abs/2408.03314",
+      "https://arxiv.org/abs/2608.04001",
+      "https://developers.openai.com/api/docs/guides/reasoning"
+    ],
+    "semantics": "max_output_tokens is the aggregate requested output ceiling across all backend calls in one turn. High, extra, and max use sequential role-separated stages with validated intermediate JSON; low and medium use one call. All stages share the configured backend model and are not independent model experts. Calls may use less than their ceilings. Input tokens are repeated and must be included in total usage and cost. No private chain-of-thought or provider-specific reasoning control is requested.",
+    "budget_arithmetic": {"medium_output_ceiling": 768, "extra_output_ceiling": 3072, "max_output_ceiling": 4864, "extra_over_medium": 4.0, "max_over_medium": 6.3333333333},
+    "evidence_status": "Stage contracts and budget arithmetic are unit-tested. Real provider quality gains, useful stage dispatch, and cost-quality tradeoffs remain unproven.",
+    "next_gate": "Compare all five levels on the same held-out tasks, stratified by difficulty and memory demand, with repeated runs and independent deterministic or blinded scoring. Keep a higher profile only if paired quality gains justify added calls, repeated input, latency, and cost."
+  },
+  "session_protocol": {
+    "schema": "brain-session-event-v5",
+    "transport": "newline-delimited JSON over stdin/stdout",
+    "entrypoint": "brain session <environment> <owner> <session_id>",
+    "inputs": [
+      "user_message with optional task_id, effort_level (low|medium|high|extra|max), and platform_context (versioned instructions and skills)",
+      "host_execution_event with event_id, task_id, action_id, monotonic source_sequence, result state, and evidence reference when successful",
+      "clarification_response with matching question_id",
+      "cancel_question with matching question_id",
+      "end_session"
+    ],
+    "outputs": [
+      "session_started separates runtime_id, language_model_id, and loran_model_status",
+      "progress events expose observed phase boundaries, stage_id, and provider-reported token usage when available",
+      "clarification_requested",
+      "execution_event_stored with duplicate indication",
+      "plan_proposed and task_waiting_for_host (these do not mean the task is complete)",
+      "assistant_message",
+      "turn_completed, turn_cancelled, or turn_failed"
+    ],
+    "progress_policy": "emit observed phase boundaries; no periodic heartbeat during opaque provider calls",
+    "max_clarifications_per_turn": 5,
+    "tool_execution": "host-owned; the Brain proposes structured steps and verifies host-reported evidence but does not execute service tools",
+    "platform_context": "platform instructions and skills are request-scoped, bounded, subordinate to core Brain policy, and pinned by task_id when task memory is enabled"
+  },
+  "continuity_validation": {
+    "current_evidence": "Unit contracts, a synthetic two-process SQLite smoke, a six-call Gemini identity/effort smoke, and a 25-turn synthetic Gemini episodic-recall stress all pass their stated checks. These validate contracts and narrow task behaviors, not overall language-model quality or trained reasoning.",
+    "next_gate": {
+      "held_out_scenarios": 300,
+      "runs_per_scenario": 3,
+      "split_rule": "Hold out task templates and entities, not random turns from the same task.",
+      "blinding": "Two independent raters label expected continuation state and whether a question is necessary; disagreements are adjudicated.",
+      "baselines": [
+        "stateless model",
+        "full transcript replay",
+        "current memory retrieval",
+        "execution ledger without solver policy",
+        "execution ledger with compiled solver and humanizer policies"
+      ],
+      "metrics": [
+        "exact task-state accuracy after restart",
+        "evidence-grounded completion precision",
+        "false completed claims",
+        "duplicate or stale external effects",
+        "cross-owner and cross-environment leakage",
+        "useful versus unnecessary clarifications",
+        "provider calls, tokens, latency, and cost"
+      ],
+      "release_gates": {
+        "false_completed_claims": 0,
+        "cross_scope_leaks": 0,
+        "duplicate_external_effects": 0,
+        "state_accuracy": ">=0.95",
+        "paired_95_percent_clustered_bootstrap_gain_vs_best_baseline": "lower_bound > 0"
+      },
+      "statistical_method": "Paired bootstrap by task-template cluster; publish per-scenario errors and uncertainty, not only aggregate accuracy.",
+      "research_basis": [
+        "https://arxiv.org/abs/2410.10813",
+        "https://arxiv.org/abs/2406.12045"
+      ]
+    }
+  },
+  "compiled_skills": {
+    "solver": "Separates objective, constraints, evidence, and unknowns; asks only material questions; emits verifiable plans for host-side work.",
+    "humanizer": "Preserves facts, numbers, code, and uncertainty while adapting concise wording to the user's language.",
+    "effort_calibration": "Separates observed state from proposals, sums stage caps, checks intermediate schemas, records provider usage, and blocks synthesis after malformed or truncated stages.",
+    "execution": "These are compact compiled policies, not separately trained models. High, extra, and max orchestrate additional role-separated calls to the same configured backend."
+  },
+  "training": {
+    "encoder_weights": "pretrained upstream weights, frozen",
+    "loran_specific_learned_weights": false,
+    "current_status": "Brain Runtime Rust Lab is an experimental runtime with a frozen upstream encoder and fixed effort recipes. It is not Loran and does not execute Loran weights. The first Brain model is Loran, a specialist-agent coordination policy. Research checkpoints and experiment labels v1/v2 are not released model versions. No practical, replicated quality-and-speed gain has yet qualified a Loran release."
+  },
+  "language_model_binding": {
+    "runtime_id": "brain-runtime-rust-lab",
+    "single_binding_per_process": true,
+    "configuration": [
+      "BRAIN_MODEL_PROVIDER",
+      "BRAIN_MODEL_ID",
+      "BRAIN_MODEL_DEVELOPER (optional host declaration)",
+      "BRAIN_MODEL_API_KEY (process environment only)"
+    ],
+    "supported_providers": [
+      "openai (OpenAI Chat Completions)",
+      "anthropic (Claude Messages API)",
+      "gemini (Google OpenAI-compatible Chat Completions endpoint)",
+      "deepseek (OpenAI-compatible Chat Completions)",
+      "nvidia (OpenAI-compatible Chat Completions)",
+      "openai_compatible (custom HTTPS or loopback endpoint)",
+      "local (loopback OpenAI-compatible inference server; no API key forwarded)"
+    ],
+    "identity_policy": "This runtime currently owns memory, task state, clarification policy, plan schema, privacy boundary, fixed effort orchestration, and evidence rules. The configured external language model currently interprets requests and generates language. Loran is Brain's first model and is a separate neural policy for coordinating specialist agents; it is not this runtime or a language generator. Do not identify the runtime or backend as Loran while Loran weights are absent."
+  },
+  "limits": [
+    "The backend still generates the reasoning text and natural-language response. Compiled solver and humanizer policies do not constitute independently trained agents.",
+    "Lexical statistics are built per memory scope in process and are rebuilt from SQLite after process restart.",
+    "Owner identity must be authenticated and bound by the host service.",
+    "Evidence references are stored but not dereferenced or independently verified by the runtime; the host is responsible for evidence authenticity.",
+    "SQLite stores memory and task text as local plaintext; the host must enforce filesystem access and encryption at rest before storing sensitive production data.",
+    "The local NDJSON process API has no network authentication, reconnect cursor, or multi-client arbitration; a service adapter must authenticate the owner and serialize task writes.",
+    "Clarification state is process-local; task objectives and execution events survive restart, but a pending question does not.",
+    "This Rust runtime is experimental and is not integrated into a production service."
+  ]
+}

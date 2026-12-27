@@ -1,0 +1,2396 @@
+{
+  "kind": "synthetic retrieval smoke test; not model QA or token benchmark",
+  "runs": [
+    {
+      "noise": 0,
+      "results": {
+        "full": {
+          "macro_precision": 0.2777777777777778,
+          "macro_recall": 0.4583333333333333,
+          "exact": 2,
+          "cases": 12,
+          "mean_context_chars": 678.0833333333334,
+          "median_ms": 0.11440449999999999,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 0.5,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.422107,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.201158,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.118696,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.186717,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.040991,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.179797,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.031096,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [
+                "p01"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 134,
+              "ms": 0.02649,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.088251,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.110113,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.086759,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.207639,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "lexical": {
+          "macro_precision": 1.0,
+          "macro_recall": 0.9027777777777778,
+          "exact": 10,
+          "cases": 12,
+          "mean_context_chars": 139.33333333333334,
+          "median_ms": 0.0813955,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "exact": false,
+              "chars": 140,
+              "ms": 0.109092,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 0.082091,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 0.084345,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 0.5,
+              "exact": false,
+              "chars": 145,
+              "ms": 0.073689,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.035373,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 551,
+              "ms": 0.118797,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.028062,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.024086,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.0807,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.099467,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.086218,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.067711,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "graph": {
+          "macro_precision": 0.9791666666666666,
+          "macro_recall": 0.9791666666666666,
+          "exact": 10,
+          "cases": 12,
+          "mean_context_chars": 176.25,
+          "median_ms": 0.07601849999999999,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a08"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 0.75,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 556,
+              "ms": 0.112336,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 0.08088,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 0.075593,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11",
+                "a12"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 300,
+              "ms": 0.076444,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.055702,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 0.75,
+              "exact": false,
+              "chars": 423,
+              "ms": 0.143313,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.036744,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.023195,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.08821,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.102211,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.070134,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.066729,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "adaptive": {
+          "macro_precision": 1.0,
+          "macro_recall": 0.9791666666666666,
+          "exact": 11,
+          "cases": 12,
+          "mean_context_chars": 164.83333333333334,
+          "median_ms": 0.072608,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 419,
+              "ms": 0.109643,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 0.092127,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 0.077224,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11",
+                "a12"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 300,
+              "ms": 0.075773,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.035313,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 0.75,
+              "exact": false,
+              "chars": 423,
+              "ms": 0.233887,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.031627,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.023224,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.068992,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.098606,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.066879,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.069443,
+              "llm_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "noise": 40,
+      "results": {
+        "full": {
+          "macro_precision": 0.2777777777777778,
+          "macro_recall": 0.4583333333333333,
+          "exact": 2,
+          "cases": 12,
+          "mean_context_chars": 678.0833333333334,
+          "median_ms": 0.39067949999999996,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 0.5,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 1.163156,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.423649,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.534343,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.337912,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.131496,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.55243,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.038577,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [
+                "p01"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 134,
+              "ms": 0.031457,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.35771,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.327877,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.42447,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 0.49879,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "lexical": {
+          "macro_precision": 1.0,
+          "macro_recall": 0.9027777777777778,
+          "exact": 10,
+          "cases": 12,
+          "mean_context_chars": 139.33333333333334,
+          "median_ms": 0.36952850000000004,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "exact": false,
+              "chars": 140,
+              "ms": 0.36413,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 0.392492,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 0.495235,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 0.5,
+              "exact": false,
+              "chars": 145,
+              "ms": 0.315388,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.147499,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 551,
+              "ms": 0.428786,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.037345,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.029444,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.3095,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.374927,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.516847,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.391511,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "graph": {
+          "macro_precision": 0.9791666666666666,
+          "macro_recall": 0.9791666666666666,
+          "exact": 10,
+          "cases": 12,
+          "mean_context_chars": 176.25,
+          "median_ms": 0.3593435,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a08"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 0.75,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 556,
+              "ms": 0.597497,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 0.408847,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 0.454339,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11",
+                "a12"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 300,
+              "ms": 0.380505,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.055843,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 0.75,
+              "exact": false,
+              "chars": 423,
+              "ms": 0.450378,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.052508,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.030275,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.311592,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.301888,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.338182,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.637356,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "adaptive": {
+          "macro_precision": 1.0,
+          "macro_recall": 0.9791666666666666,
+          "exact": 11,
+          "cases": 12,
+          "mean_context_chars": 164.83333333333334,
+          "median_ms": 0.3356385,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 419,
+              "ms": 0.382828,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 0.34319,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 0.455717,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11",
+                "a12"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 300,
+              "ms": 0.328087,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.045167,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 0.75,
+              "exact": false,
+              "chars": 423,
+              "ms": 0.353635,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.091005,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.145707,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.382958,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.30318,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.439252,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.301277,
+              "llm_tokens": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "noise": 1000,
+      "results": {
+        "full": {
+          "macro_precision": 0.2777777777777778,
+          "macro_recall": 0.4583333333333333,
+          "exact": 2,
+          "cases": 12,
+          "mean_context_chars": 678.0833333333334,
+          "median_ms": 8.312968000000001,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 0.5,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 12.318654,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 8.238317,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 8.858488,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 7.739017,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.271814,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "exact": false,
+              "chars": 845,
+              "ms": 8.678411,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.232164,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [
+                "p01"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 134,
+              "ms": 0.182511,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 7.603145,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 8.387619,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 9.161778,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a04",
+                "a05",
+                "a06"
+              ],
+              "gold": [],
+              "precision": 0.0,
+              "recall": 0.0,
+              "exact": false,
+              "chars": 845,
+              "ms": 8.542709,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "lexical": {
+          "macro_precision": 1.0,
+          "macro_recall": 0.9027777777777778,
+          "exact": 10,
+          "cases": 12,
+          "mean_context_chars": 139.33333333333334,
+          "median_ms": 7.0747255,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "exact": false,
+              "chars": 140,
+              "ms": 7.467563,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 6.423715,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 7.157213,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 0.5,
+              "exact": false,
+              "chars": 145,
+              "ms": 8.08499,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.522776,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 551,
+              "ms": 6.969014,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.17522,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.128541,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 6.992238,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.422657,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 8.191678,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.436267,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "graph": {
+          "macro_precision": 0.9791666666666666,
+          "macro_recall": 0.9791666666666666,
+          "exact": 10,
+          "cases": 12,
+          "mean_context_chars": 176.25,
+          "median_ms": 6.8240134999999995,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03",
+                "a08"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 0.75,
+              "recall": 1.0,
+              "exact": false,
+              "chars": 556,
+              "ms": 6.517464,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 7.372422,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 7.447453,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11",
+                "a12"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 300,
+              "ms": 6.819301,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.183122,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 0.75,
+              "exact": false,
+              "chars": 423,
+              "ms": 6.89909,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.177394,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.252294,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.358371,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 6.828726,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.176021,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 6.437826,
+              "llm_tokens": 0
+            }
+          ]
+        },
+        "adaptive": {
+          "macro_precision": 1.0,
+          "macro_recall": 0.9791666666666666,
+          "exact": 11,
+          "cases": 12,
+          "mean_context_chars": 164.83333333333334,
+          "median_ms": 7.1175395,
+          "llm_tokens": 0,
+          "detail": [
+            {
+              "case": "aurora chain",
+              "selected": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "gold": [
+                "a01",
+                "a02",
+                "a03"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 419,
+              "ms": 7.016754,
+              "llm_tokens": 0
+            },
+            {
+              "case": "engram",
+              "selected": [
+                "a04",
+                "a05"
+              ],
+              "gold": [
+                "a04",
+                "a05"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 288,
+              "ms": 6.960901,
+              "llm_tokens": 0
+            },
+            {
+              "case": "temporal",
+              "selected": [
+                "a06"
+              ],
+              "gold": [
+                "a06"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 140,
+              "ms": 7.573851,
+              "llm_tokens": 0
+            },
+            {
+              "case": "compiler chain",
+              "selected": [
+                "a11",
+                "a12"
+              ],
+              "gold": [
+                "a11",
+                "a12"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 300,
+              "ms": 8.015437,
+              "llm_tokens": 0
+            },
+            {
+              "case": "study",
+              "selected": [
+                "b01",
+                "b02"
+              ],
+              "gold": [
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 264,
+              "ms": 0.250912,
+              "llm_tokens": 0
+            },
+            {
+              "case": "mixed",
+              "selected": [
+                "a04",
+                "a05",
+                "b01"
+              ],
+              "gold": [
+                "a04",
+                "a05",
+                "b01",
+                "b02"
+              ],
+              "precision": 1.0,
+              "recall": 0.75,
+              "exact": false,
+              "chars": 423,
+              "ms": 7.528995,
+              "llm_tokens": 0
+            },
+            {
+              "case": "personal",
+              "selected": [
+                "p01"
+              ],
+              "gold": [
+                "p01"
+              ],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 134,
+              "ms": 0.195049,
+              "llm_tokens": 0
+            },
+            {
+              "case": "pending",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 0.128761,
+              "llm_tokens": 0
+            },
+            {
+              "case": "revoked",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.151245,
+              "llm_tokens": 0
+            },
+            {
+              "case": "future",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.534272,
+              "llm_tokens": 0
+            },
+            {
+              "case": "unknown",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.757314,
+              "llm_tokens": 0
+            },
+            {
+              "case": "wrong scope",
+              "selected": [],
+              "gold": [],
+              "precision": 1.0,
+              "recall": 1.0,
+              "exact": true,
+              "chars": 2,
+              "ms": 7.083834,
+              "llm_tokens": 0
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
